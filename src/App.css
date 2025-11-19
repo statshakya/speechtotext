@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;600&display=swap');
+
+:root{
+  --bg:#0b0b0b;
+  --accent:#D4AF37; /* gold */
+  --muted: rgba(255,255,255,0.65);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:white;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* stage */
+.stage{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:48px;
+}
+
+/* small top bar */
+.topbar{
+  position:absolute;
+  top:14px;
+  left:14px;
+  right:14px;
+  display:flex;
+  justify-content:flex-end;
+  pointer-events:none;
+}
+.status{
+  pointer-events:auto;
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  opacity:0.95;
+}
+.status.online{background:rgba(212,175,55,0.12); color:var(--accent); border:1px solid rgba(212,175,55,0.14)}
+.status.offline{background:rgba(255,255,255,0.04); color:var(--muted); border:1px solid rgba(255,255,255,0.02)}
+
+/* caption area */
+.caption-wrap{
+  width:95%;
+  max-width:1600px;
+  text-align:center;
+  padding:40px;
+  border-radius:20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+/* final text (main) */
+.final-text{
+  font-family:"Playfair Display", serif;
+  font-size:78px;
+  line-height:1.02;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-weight:700;
+  text-wrap:balance;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+/* partial text (faded below final) */
+.partial-text{
+  margin-top:18px;
+  font-size:36px;
+  color: rgba(255,255,255,0.65);
+  font-weight:300;
+  opacity:0.95;
+  transform-origin:center;
+  transition: opacity 200ms ease;
+}
+
+/* footer */
+.footer{
+  position:absolute;
+  bottom:18px;
+  left:14px;
+  right:14px;
+  text-align:center;
+  color: rgba(255,255,255,0.18);
+  font-size:13px;
+}
+@media (max-width:800px){
+  .final-text{font-size:36px}
+  .partial-text{font-size:18px}
+}
